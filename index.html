@@ -358,7 +358,7 @@
                 <li>1) Prior HCV treatment</li>
                 <li>2) Decom. cirrhosis (TB > 2, Ascites, HE)</li>
                 <li>3) Suspected malignancy</li>
-                <li>4) GFR &lt; 30 <</li>
+                <li>4) GFR &lt; 30 </li>
                 <li>5) Liver transplant</li>
                 <li>6) Chronic HBV-HCV co-infection</li>
             </ul>
@@ -475,7 +475,7 @@ function calculateHcvProfile() {
     resApri.innerText = apri.toFixed(2);
     resApri.className = apri > 0.5 ? "score-val text-danger" : "score-val text-success";
     document.getElementById("impText").innerHTML = "<strong>Imp :</strong> Chronic HCV infection";
-    document.getElementById("mxList").innerHTML = "<li>Sof/Vel 12 wks</li><li>FU HCVcoreAg next 6 Mo.\n\n ประเมิน  SVR : ตรวจพบ HCVcoreAg + พิจารณา Refer for SOF/VEL + Ribavarin</li>";
+    document.getElementById("mxList").innerHTML = "<li>Sof/Vel 12 wks</li><li>FU HCVcoreAg next 6 Mo.\n\n ประเมิน  SVR : if ตรวจพบ HCVcoreAg Positive พิจารณา Refer for SOF/VEL+Ribavarin</li>";
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 }
 

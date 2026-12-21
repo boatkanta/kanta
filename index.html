@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanta Clinical Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Sarabun', system-ui, sans-serif;
+    background: #0f172a;
+    overflow: hidden;
+  }
+  .top-tabs {
+    display: flex;
+    background: #1e293b;
+    height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+    align-items: flex-end;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  .top-tab-btn {
+    padding: 10px 22px;
+    border: 0;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    transition: all 0.2s;
+  }
+  .top-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+  .top-tab-btn.active {
+    background: #f7fafc;
+    color: #2b6cb0;
+  }
+  .frames-wrapper {
+    width: 100%;
+    height: calc(100vh - 52px);
+    background: #f7fafc;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: none;
+  }
+  iframe.active {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+
+<div class="top-tabs">
+  <button class="top-tab-btn active" onclick="openApp(0, this)">Medical Copy Tool</button>
+  <button class="top-tab-btn" onclick="openApp(1, this)">Hepatitis Assessment Tool</button>
+</div>
+
+
+<div class="frames-wrapper">
+  <!-- Tab 1: Medical Copy Tool -->
+  <iframe id="app-frame-0" class="active" srcdoc='<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Copy Tool - Kanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary-color: #2b6cb0;
+        --primary-hover: #2c5282;
+        --bg-color: #f7fafc;
+        --card-bg: #ffffff;
+        --text-main: #2d3748;
+        --text-muted: #718096;
+        --accent-green: #38a169;
+    }
+    body {
+        font-family: &#39;Sarabun&#39;, &#39;Segoe UI&#39;, system-ui, sans-serif;
+        padding: 30px 20px;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        margin: 0;
+    }
+    .header-section { max-width: 1000px; margin: 0 auto 30px auto; text-align: center; }
+    h1 { margin: 0 0 5px 0; color: var(--primary-color); font-size: 32px; font-weight: 700; letter-spacing: 0.5px; }
+    .subtitle { color: var(--text-muted); margin: 0 0 25px 0; font-size: 15px; }
+    .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1000px; margin: 0 auto 40px auto; }
+    @media (max-width: 768px) { .top-grid { grid-template-columns: 1fr; } }
+    .custom-text-zone, .pe-note {
+        background: var(--card-bg); padding: 20px; border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); border: 1px solid #e2e8f0; box-sizing: border-box;
+    }
+    .custom-text-zone label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--primary-color); }
+    .custom-text-zone textarea {
+        width: 100%; height: 125px; padding: 12px; font-size: 15px; border: 1px solid #cbd5e0;
+        border-radius: 8px; outline: none; resize: none; font-family: &#39;Sarabun&#39;, sans-serif;
+        box-sizing: border-box; line-height: 1.6; transition: border-color 0.2s;
+    }
+    .custom-text-zone textarea:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15); }
+    .pe-note { display: flex; flex-direction: column; justify-content: center; font-size: 15px; line-height: 1.7; background: #edf2f7; border-left: 5px solid var(--primary-color); }
+    .pe-line { margin-bottom: 4px; }
+    .pe-line:last-child { margin-bottom: 0; }
+    .system-label { font-weight: 700; color: #4a5568; display: inline-block; width: 65px; }
+    .finding-text { font-family: &#39;Sarabun&#39;, sans-serif; color: #1a202c; font-weight: 600; }
+    .main-content { max-width: 1000px; margin: 0 auto; }
+    .category {
+        margin-bottom: 35px; background: var(--card-bg); padding: 25px; border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); border: 1px solid #e2e8f0;
+    }
+    .category-title { font-size: 19px; font-weight: 700; margin-bottom: 18px; color: var(--primary-color); letter-spacing: 0.5px; display: flex; align-items: center; }
+    .category-title::before { content: ""; display: inline-block; width: 4px; height: 18px; background-color: var(--primary-color); margin-right: 10px; border-radius: 2px; }
+    .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+    .box {
+        height: 75px; background-color: #f8fafc; color: var(--text-main); border: 1px solid #e2e8f0;
+        display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 12px;
+        font-size: 16px; font-weight: 600; user-select: none; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center; padding: 10px; box-sizing: border-box; line-height: 1.3;
+    }
+    .box:hover { background-color: var(--primary-color); color: white; border-color: var(--primary-color); transform: translateY(-3px); box-shadow: 0 6px 12px rgba(66, 153, 225, 0.2); }
+    .box:active { transform: translateY(-1px) scale(0.97); }
+    .box.copied { background-color: var(--accent-green) !important; border-color: var(--accent-green) !important; color: white !important; box-shadow: none !important; }
+    #hidden-copy-area { position: absolute; left: -9999px; }
+    .footer { text-align: center; margin-top: 50px; font-size: 13px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="header-section">
+    <h1>Medical Copy Tool</h1>
+    <div class="subtitle">Kanta&apos;s Practice Quick Note Dashboard</div>
+</div>
+<div class="top-grid">
+    <div class="custom-text-zone">
+        <label for="free-text-area">Workspace Note</label>
+        <textarea id="free-text-area" placeholder="Note ..."></textarea>
+    </div>
+    <div class="pe-note">
+        <div class="pe-line"><span class="system-label">HEENT :</span> <span class="finding-text">no pale conjunctiva</span></div>
+        <div class="pe-line"><span class="system-label">Lung :</span> <span class="finding-text">no retraction , equal breath sound, clear</span></div>
+        <div class="pe-line"><span class="system-label">Abd :</span> <span class="finding-text">soft, not tender, no guarding</span></div>
+        <div class="pe-line"><span class="system-label">Ext :</span> <span class="finding-text">no pitting edema</span></div>
+        <div class="pe-line"><span class="system-label">Neuro :</span> <span class="finding-text">E4V5M6, pupil 2 mm RTLBE, motor gr. 5 all</span></div>
+    </div>
+</div>
+<div class="main-content">
+    <div class="category">
+        <div class="category-title">General</div>
+        <div class="container">
+            <div class="box" onclick="copyThis(this, `Hct  WBC  (PMN  % Lym  %) plt  \nNa  K  Cl  CO2  BUN  Cr  \nAST  ALT  ALP  TB  DB  \nlactate \nswab covid negative , swab influenza negative `)">Lab</div>
+            <div class="box" onclick="copyThis(this, `- Advise อาการที่ต้องมารพ.\n`)">Advise</div>
+            <div class="box" onclick="copyThis(this, `HEENT : no pale conjunctiva. mild injected pharynx, no tonsil enlargement\nLung : no retraction , equal breath sound, clear\nimp : acute nasopharyngitis\nMx : \nsupportive\nadvise self swab `)">Common cold</div>
+            <div class="box" onclick="copyThis(this, `HEENT : no pale conjunctiva\nNeuro : alert, follow to command, motor gr. 5 all, no nystagmus, pupil 2 mm RTLBE \nimp : Dizziness\nMx : supportive treatment, advise อาการที่ต้องมารพ. `)">Dizziness</div>
+            <div class="box" onclick="copyThis(this, `Abd : soft, not tender, no guarding\nimp : dyspepsia\nMx : supportive`)">Dyspepsia</div>
+            <div class="box" onclick="copyThis(this, `Lung : no retraction, expiratory wheezing both lungs, no stridor\nImp : Asthma attack/COPD exacerbation\nMx : \n- Berodual NB x 3 doses\n- Dexamethasone 8 mg iv\n- HM :  Prednisolone(5) 2x3 /30 `)">COPD/Asthma</div>
+            <div class="box" onclick="copyThis(this, `Abd : soft, not tender, no guarding\nimp : AGE\nMx : supportive\n- Advise อาการที่ต้องมารพ.`)">AGE</div>
+            <div class="box" onclick="copyThis(this, `- FU 4 Mo.\n- นัด Telemed. `)">Telemed</div>
+            <div class="box" onclick="copyThis(this, `- start Allopurinol\n- Advise อาการ side effect รุนแรงของยาที่จะเกิดขึ้นได้\nหากมีอาการผิดปกติให้มารพก่อนนัด `)">S/E Gout</div>
+        </div>
+    </div>
+    <div class="category">
+        <div class="category-title">Trauma</div>
+        <div class="container">
+            <div class="box" onclick="copyThis(this, `imp : Mammal bite CAT 3\nMx\n- DW ATB pain control\n- dt 0.5 ml im booster\n- rabies vaccine 1 course/booster\n- ERIG 100 u intralesion`)">Mammal bite</div>
+            <div class="box" onclick="copyThis(this, `primary survey : \nA : can talk, no stridor, no C-spine tenderness\n B : equal breath sound, no subcutaneous emphysema\n C : BP stable . no active external bleeding\n D : E4V5M6, pupil 2 mm RTLBE no lateralization\n\nHEENT : no pale conjunctiva\nLung : no retraction , equal breath sound, clear\nAbd : soft, not tender\nExt : \nNeuro : E4V5M6, pupil 2 mm RTLBE, motor gr. 5 all\n\nFilm CXR : not seen rib fracture, no pleural line\nFilm skull AP/lat : not seen fracture line\nFilm pelvis AP : not seen fracture\nFilm AP/lat : not seen fracture\n\nFAST : Negative at\n\nimp : \n\nMx : \n- NPO\n- lab \n- NSS 1000 ml iv rate 100 ml/hr\n- dt 0.5 ml im booster\n- cefazolin 1 gm iv\n `)">Trauma</div>
+            <div class="box" onclick="copyThis(this, `จากอุบัติเหตุขับขี่รถจักรยานยนต์`)">Medical certificate (trauma)</div>
+            <div class="box" onclick="copyThis(this, `HEENT : no drooling, no ptosis, palpebral fissure &gt; 0.5 cm\nLung : no paradoxical respiration, no retraction , equal breath sound, clear\nAbd : soft, not tender, no guarding\nExt : Fang mark at   , no cellulitis, no bleb, no gangrene, no ecchymosis\nNeuro : alert, follow to command, E4V5M6, pupil 2 mm RTLBE, motor gr. 5 all\n\nPeak expiratory flow rate : \n20WBCT : \nimp : Snake bite\nMx\n- Admit`)">Snake bite</div>
+        </div>
+    </div>
+    <div class="category">
+        <div class="category-title">Neuro</div>
+        <div class="container">
+            <div class="box" onclick="copyThis(this, `last seen normal at ตื่นดี ไม่มีแขนขาอ่อนแรง พูดชัด ไม่มีหน้าเบี้ยวไม่มีปากเบี้ยว\nfirst seen abnormal at\n\nHEENT : no pale conjunctiva\nNeuro : \n- E4V5M6, alert, follow to command, full EOM , pupil 2 mm RTLBE, no facial palsy, no dysarthria\n- motor power\n  Rt upper gr. 5    Lt upper gr. 5\n  Rt lower gr. 5    Lt lower gr. 5\n- sensory : grossly intact, no decrease pinprick sensation\n\nEKG : NSR rate  /min, no AF\nDTX =\n\nimp Stroke fast track (NIHSS =   )\nMx\n- NPO\n- NSS 1000 ml iv rate 80 ml/hr\n- lab, DTX, EKG\n- keep BP &lt; 220/110 mmHg `)">Stroke fast track</div>
+            <div class="box" onclick="copyThis(this, `Neuro : - E4V5M6, alert, follow to command, full EOM , pupil 2 mm RTLBE, no facial palsy, no dysarthria\n- motor power\n  Rt upper gr. 5    Lt upper gr. 5\n  Rt lower gr. 5    Lt lower gr. 5\n- sensory : grossly intact, no decrease pinprick sensation `)">Neuro PE</div>
+        </div>
+    </div>
+    <div class="category">
+        <div class="category-title">Miscellaneous</div>
+        <div class="container">
+            <div class="box" onclick="copyThis(this, `6 mo ตามองไม่ชัด มองเห็นภาพเบลอ ไม่เจ็บ ไม่เคืองตา denied trauma\n- VA\nRt  PH \nLt  PH \n- eye : no conjunctivitis, clear cornea, cloudy lens, round pupil\nimp : cataract\nMx : \nขออนุญาต Refer eye for proper management ครับ`)">Cataract</div>
+            <div class="box" onclick="copyThis(this, `6 mo ปวดเข่า 2 ข้าง ปวดมากขึ้นเวลาลงน้ำหนัก ไม่ผิดรูป denied trauma\n- tender both knee with crepitus, no deformity\nfilm both knee :  medial joint space narrowing, osteophytes, subchondral both knee \nimp : OA knee\nMx\n- pain control, consult PT\n- ผู้ป่วยต้องการผ่าตัด \n- ขออนุญาต Refer OPD ortho for proper management ครับ  `)">OA knee</div>
+            <div class="box" onclick="copyThis(this, `HEENT : ulcer at soft palate, no tonsillar exudate\nLung : no retraction , equal breath sound, clear\nAbd : soft, not tender, no guarding\nExt : MP rash at palm and sole\nNeuro : alert, equal movement\nImp : Hand foot mouth disease\nMx : \n- Lidocaine viscus\n- Advise diet\n- Supportive \n- Advise อาการที่ต้องมาพบแพทย์ `)">HFMD</div>
+        </div>
+    </div>
+    <div class="category">
+        <div class="category-title">Emergency</div>
+        <div class="container">
+            <div class="box" onclick="copyThis(this, `Start CPR immediately at \n- EKG &gt;&gt;  \n- Adrenaline 1 mg iv q 4 min (Total ** doses)\n- Amiodarone 300 mg iv bolus\n- Amiodarone(D) 150 mg iv bolus\n- 50% Glucose 50 ml iv slowly push (Total ** doses)\n- Sodium bicarbonate 50 ml iv slowly push (Total ** doses)\n- Calcium gluconate 20 ml iv slowly push (Total ** doses)\n- Defibrillation 200 J (Total ** doses) `)">Arrest</div>
+            <div class="box" onclick="copyThis(this, `- CBC, BUN, Cr, Na, K, Cl, CO2, Anion gap, Trop I\n- Aspirin 300 mg 1 tap po stat\n- Morphine 3 mg IV for severe angina\n- Clopidogrel(75) 4 tabs po stat (&lt; 75 yr)\n- Clopidogrel(75) 1 tabs po stat (&gt; 75 yr)\n- Streptokinase 1.5 mu + NSS 100 ml iv drip in 1 hr (Infusion pump)\n- Nicardipine (1:5) IV rate 5 ml/hr keep BP &lt; 180/110 mmHg `)">STEMI</div>
+            <div class="box" onclick="copyThis(this, `- DTX แรกรับ  \n- CBC, BUN, Cr, Na, K, Cl, CO2, Anion gap, ketone\n- 0.9% NaCl 1000 ml IV load 1000 ml in 1 hr \n- DTX Next 1 hr  \n\nlab\n    - BS  , CO2  , Serum ketone  , Urine Ketone\n    - AG  \n    - Corrected Na  \n- Diagnosis : DKA Precipitated by  \n\nSummary IV \n- RI (1:1) IV rate 6 ml/hr\n- NSS 1000 ml iv rate 100 ml/hr\n- NSS 1000 ml + KCL 20 meq iv rate 100 ml/hr (keep K 3.5 - 5) `)">DKA</div>
+            <div class="box" onclick="copyThis(this, `HEENT : no pale conjunctiva, angioedema\nLung : no retraction , equal breath sound, expiratory wheezing\nAbd : soft, not tender, no guarding\nExt : wheal and flare all extremity\nNeuro : E4V5M6, pupil 2 mm RTLBE, motor gr. 5 all\n\nImp : Anaphylaxis\nMx : \n- CBC, BUN, Cr, Na, K, Cl, CO2, Anion gap\n- 0.9% NaCl 1000 ml IV 80 ml/hr\n- Adrenaline(1:1000) 0.5 ml IM stat\n- CPM10 mg IV q 6 hr\n- Hydrocortisone 200 mg IV q 6 hr\n- Ventolin (1:3) NB q 15 min x 3 doses\n- Admit `)">Anaphylaxis</div>
+        </div>
+    </div>
+    <div class="category">
+        <div class="category-title">Forensic</div>
+        <div class="container">
+            <div class="box" onclick="copyThis(this, `- TLD 1 mo\n- Cef-3 1 gm IM\n- Metronidazole 2 gm oral\n- Doxy (100) 1x2 po pc * 7 day `)">Rape</div>
+        </div>
+    </div>
+</div>
+<textarea id="hidden-copy-area"></textarea>
+<script>
+    function copyThis(element, text) {
+        const windowSelection = window.getSelection();
+        const textArea = document.getElementById("hidden-copy-area");
+        textArea.value = text;
+        textArea.select();
+        textArea.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        if (windowSelection) { windowSelection.removeAllRanges(); }
+        const originalText = element.innerText;
+        element.innerText = "Copied! ✓";
+        element.classList.add("copied");
+        setTimeout(() => { element.innerText = originalText; element.classList.remove("copied"); }, 800);
+    }
+</script>
+<div class="footer"><p>Created by Kantapong</p></div>
+</body>
+</html>'></iframe>
+
+
+  <!-- Tab Hepatitis Assessment Tool -->
+  <iframe id="app-frame-1" srcdoc='<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hepatitis Assessment Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --hcv-color: #2980b9;
+        }
+        body { font-family: &#39;Sarabun&#39;, sans-serif; background-color: #f8fafb; color: var(--primary); margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--light); padding-bottom: 10px; }
+        .tabs-nav { display: flex; gap: 8px; margin-bottom: 25px; background: #f1f3f5; padding: 5px; border-radius: 8px; }
+        .tab-btn { flex: 1; padding: 12px; border: none; background: none; font-size: 1em; font-weight: 600; color: #7f8c8d; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+        .tab-btn:hover { background: rgba(255,255,255,0.5); }
+        .tab-btn.active[data-tab="hbv"] { background: var(--secondary); color: white; }
+        .tab-btn.active[data-tab="hcv"] { background: var(--hcv-color); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: flex; flex-direction: column; gap: 15px; }
+        .status-badge-group { display: flex; gap: 10px; }
+        .status-badge { flex: 1; background: #fff5f5; border: 1px solid #feb2b2; padding: 12px; border-radius: 8px; text-align: center; font-weight: 600; color: var(--danger); font-size: 0.95em; }
+        .section-title { font-weight: 600; font-size: 0.95em; color: var(--primary); margin-top: 5px; border-left: 3px solid var(--hcv-color); padding-left: 8px; }
+        .input-group { display: flex; flex-direction: column; margin-bottom: 10px; }
+        label { font-weight: 600; margin-bottom: 8px; font-size: 0.9em; color: #555; }
+        input { padding: 12px; border: 1px solid #dfe6e9; border-radius: 8px; font-size: 1em; box-sizing: border-box; width: 100%; outline: none; }
+        input:focus { border-color: var(--secondary); box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2); }
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .referral-text-box { background: #fffaf0; border: 1px solid #feebc8; padding: 15px; border-radius: 8px; font-size: 0.9em; color: #4a5568; line-height: 1.6; }
+        .referral-text-box ul { margin: 8px 0 0 0; padding-left: 20px; }
+        .referral-text-box li { margin-bottom: 4px; }
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-main { flex: 2; padding: 15px; background: var(--secondary); color: white; border: none; border-radius: 8px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-main:hover { background: #2980b9; }
+        .btn-hcv-theme { background: var(--hcv-color); }
+        .btn-hcv-theme:hover { background: #21618c; }
+        .btn-reset { flex: 1; padding: 15px; background: var(--light); color: var(--primary); border: none; border-radius: 8px; font-size: 1em; cursor: pointer; transition: 0.2s; }
+        .btn-reset:hover { background: #dcdde1; }
+        .result-card { margin-top: 25px; display: none; border: 1px solid #e1e8ed; border-radius: 10px; overflow: hidden; background: white; position: relative; }
+        .summary-header { background: #f1f3f5; padding: 6px 12px; font-weight: bold; border-bottom: 1px solid #e1e8ed; display: flex; justify-content: space-between; align-items: center; }
+        .summary-body { padding: 15px; }
+        .header-actions { display: flex; gap: 6px; }
+        .btn-copy { background: #bdc3c7; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75em; font-weight: 500; transition: 0.3s; line-height: 1.2; width: auto; }
+        .btn-copy:hover { background: var(--primary); }
+        .btn-copy-lab { background: #34495e; color: #fff; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75em; font-weight: 500; transition: 0.3s; line-height: 1.2; width: auto; }
+        .btn-copy-lab:hover { background: #1a252f; }
+        .scores { display: flex; gap: 20px; margin: 15px 0; background: #fff; padding: 15px; border-radius: 8px; border: 1px dashed #cbd5e0; }
+        .score-item { flex: 1; text-align: center; }
+        .score-label { display: block; font-size: 0.8em; color: #718096; }
+        .score-val { font-size: 1.3em; font-weight: bold; }
+        .text-danger { color: var(--danger); }
+        .text-success { color: var(--success); }
+        .mx-section { background: #fff5f5; padding: 15px; border-radius: 8px; border-left: 4px solid var(--danger); margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2 id="mainTitle" style="margin:0;">HBV Assessment Tool</h2>
+        <p id="mainSub" style="color: #7f8c8d; margin: 5px 0 0 0;">FIB-4, APRI Assessment for Phaisalee hospital</p>
+    </div>
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="hbv" onclick="switchTab(&#39;hbv&#39;)">Hepatits B infection</button>
+        <button class="tab-btn" data-tab="hcv" onclick="switchTab(&#39;hcv&#39;)">Hepatitis C infection</button>
+    </div>
+    <span id="displayAst" style="display:none;"></span>
+    <span id="displayAlt" style="display:none;"></span>
+    <span id="activeTabTracker" style="display:none;">hbv</span>
+
+
+    <div id="hbvTab" class="tab-content active">
+        <div class="form-container">
+            <div class="input-group"><label>อายุ (Age) :</label><input type="number" id="age" placeholder="Age" onkeydown="handleEnter(event, &#39;ast&#39;)"></div>
+            <div class="input-group"><label>AST (U/L) : </label><input type="number" id="ast" placeholder="AST" onkeydown="handleEnter(event, &#39;alt&#39;)"></div>
+            <div class="input-group"><label>ALT (U/L) :</label><input type="number" id="alt" placeholder="ALT" onkeydown="handleEnter(event, &#39;plt&#39;)"></div>
+            <div class="input-group"><label>เกล็ดเลือด (Platelet) :</label><input type="number" id="plt" placeholder="Platelet" onkeydown="handleEnter(event, &#39;calculate&#39;)"></div>
+            <div class="referral-text-box">
+            <strong>เกณฑ์พิจารณาเริ่ม TAF : HBsAg Postive ร่วมกับ</strong>
+            <ul>
+                <li>1) Clinical of imaging of cirrhosis</li>
+                <li>2) FIB-4&gt;0.5 or FIB-4&gt;1.45 or Fibroscan&gt;7kPa</li>
+                <li>3) Coinfection (HCV or HIV)</li>
+                <li>4) FamHx : ญาติสายตรง Cirrhosis or CA liver <</li>
+                <li>5) Immunosuppressive drug</li>
+                <li>6) Extrahepatic manifestations (glomerulonephritis, PAN)</li>
+                <li>7) HBV VL&gt;2,000 IU/ml </li>
+            </ul>
+            </div>
+            <div class="btn-group">
+                <button id="btnAssess" class="btn-main" onclick="calculateProfile()">Assessment</button>
+                <button class="btn-reset" onclick="resetForm(&#39;hbv&#39;)">Reset</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="hcvTab" class="tab-content">
+        <div class="status-badge-group">
+            <div class="status-badge">Anti-HCV : POSITIVE</div>
+            <div class="status-badge" style="background: #fff5f5; border-color: #feb2b2;">HCV core Ag : POSITIVE</div>
+        </div>
+        <div class="section-title">ข้อมูลสำหรับคำนวณ FIB-4 &amp; APRI</div>
+        <div class="grid-inputs">
+            <div class="input-group"><label>อายุ (Age) :</label><input type="number" id="hcv_age" placeholder="Age" onkeydown="handleHcvEnter(event, &#39;hcv_ast&#39;)"></div>
+            <div class="input-group"><label>AST (U/L) :</label><input type="number" id="hcv_ast" placeholder="AST" onkeydown="handleHcvEnter(event, &#39;hcv_alt&#39;)"></div>
+            <div class="input-group"><label>ALT (U/L) :</label><input type="number" id="hcv_alt" placeholder="ALT" onkeydown="handleHcvEnter(event, &#39;hcv_plt&#39;)"></div>
+            <div class="input-group"><label>Platelet (x10^3) :</label><input type="number" id="hcv_plt" placeholder="Platelet" onkeydown="handleHcvEnter(event, &#39;assess&#39;)"></div>
+        </div>
+        <div class="section-title" style="color: var(--warning); border-left-color: var(--warning);">เกณฑ์ผู้ป่วยที่ควรส่งต่อแพทย์ผู้เชี่ยวชาญ</div>
+        <div class="referral-text-box">
+            <strong>* หากผู้ป่วยเข้าเกณฑ์ข้อใดข้อหนึ่งต่อไปนี้ ควรพิจารณาส่งต่อ</strong>
+            <ul>
+                <li>1) Prior HCV treatment</li>
+                <li>2) Decom. cirrhosis (TB > 2, Ascites, HE)</li>
+                <li>3) Suspected malignancy</li>
+                <li>4) GFR &lt; 30 <</li>
+                <li>5) Liver transplant</li>
+                <li>6) Chronic HBV-HCV co-infection</li>
+            </ul>
+            <strong>* Drug-drug interaction : HIV, Antiepileptic drug</strong>
+            <strong>* PPI ควรกินหลัง SOF/VEL 4 ชม</strong>
+        </div>
+        <div class="btn-group">
+            <button id="btnHcvAssess" class="btn-main btn-hcv-theme" onclick="calculateHcvProfile()">Assessment</button>
+            <button class="btn-reset" onclick="resetForm(&#39;hcv&#39;)">Reset</button>
+        </div>
+    </div>
+
+
+    <div id="resultCard" class="result-card">
+        <div class="summary-header">
+            <span style="font-size: 0.85em; color: #666;">Assessment Summary</span>
+            <div class="header-actions">
+                <button class="btn-copy-lab" id="btnCopyLab" onclick="copyLabOnly()">Copy for lab</button>
+                <button class="btn-copy" id="btnCopy" onclick="copySummaryDynamic()">Copy All</button>
+            </div>
+        </div>
+        <div class="summary-body" id="summaryContent">
+            <div class="scores">
+                <div class="score-item"><span class="score-label">FIB-4 Index</span><span id="resFib4" class="score-val">-</span></div>
+                <div class="score-item" style="border-left: 1px solid #eee;"><span class="score-label">APRI Score</span><span id="resApri" class="score-val">-</span></div>
+            </div>
+            <span id="impText"><strong>Imp :</strong> Chronic HBV infection</span>
+            <div class="mx-section">
+                <strong style="color: var(--danger);">Mx:</strong>
+                <ul id="mxList" style="margin: 8px 0 0 0; padding-left: 20px;"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function switchTab(tabName) {
+    document.getElementById("activeTabTracker").innerText = tabName;
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelector(`[data-tab="${tabName}"]`).classList.add("active");
+    document.getElementById("hbvTab").classList.remove("active");
+    document.getElementById("hcvTab").classList.remove("active");
+    document.getElementById(`${tabName}Tab`).classList.add("active");
+    if(tabName === "hbv") {
+        document.getElementById("mainTitle").innerText = "HBV Assessment Tool";
+        document.getElementById("mainSub").innerText = "Hepatitis B for Phaisalee hospital";
+    } else {
+        document.getElementById("mainTitle").innerText = "HCV Assessment Tool";
+        document.getElementById("mainSub").innerText = "Hepatitis C for Phaisalee hospital";
+    }
+    document.getElementById("resultCard").style.display = "none";
+}
+
+
+function handleEnter(event, nextId) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        if (nextId === "calculate") calculateProfile();
+        else document.getElementById(nextId).focus();
+    }
+}
+
+
+function handleHcvEnter(event, nextId) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        if (nextId === "assess") calculateHcvProfile();
+        else document.getElementById(nextId).focus();
+    }
+}
+
+
+function calculateProfile() {
+    const age = parseFloat(document.getElementById("age").value);
+    const ast = parseFloat(document.getElementById("ast").value);
+    const alt = parseFloat(document.getElementById("alt").value);
+    const plt = parseFloat(document.getElementById("plt").value);
+    const uln = 31;
+    if (!age || !ast || !alt || !plt) { alert("กรุณากรอกข้อมูลให้ครบทุกช่อง"); return; }
+    const fib4 = (age * ast) / (plt * Math.sqrt(alt));
+    const apri = ((ast / uln) * 100) / plt;
+    document.getElementById("displayAst").innerText = ast;
+    document.getElementById("displayAlt").innerText = alt;
+    document.getElementById("resultCard").style.display = "block";
+    const resFib4 = document.getElementById("resFib4");
+    resFib4.innerText = fib4.toFixed(2);
+    resFib4.className = fib4 > 1.45 ? "score-val text-danger" : "score-val text-success";
+    const resApri = document.getElementById("resApri");
+    resApri.innerText = apri.toFixed(2);
+    resApri.className = apri > 0.5 ? "score-val text-danger" : "score-val text-success";
+    document.getElementById("impText").innerHTML = "<strong>Imp :</strong> Chronic HBV infection";
+    document.getElementById("mxList").innerHTML = (fib4 < 1.45 && apri < 0.5)
+        ? "<li>FU CBC LFT next 6 mo.</li><li>นัด U/S Upper abd for HCC surveillance q 1 yr</li>"
+        : "<li>Start TAF + FU CBC LFT next 3 mo</li><li>นัด U/S Upper abd for HCC surveillance q 1 yr</li>";
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+
+
+function calculateHcvProfile() {
+    const age = parseFloat(document.getElementById("hcv_age").value);
+    const ast = parseFloat(document.getElementById("hcv_ast").value);
+    const alt = parseFloat(document.getElementById("hcv_alt").value);
+    const plt = parseFloat(document.getElementById("hcv_plt").value);
+    const uln = 31;
+    if (!age || !ast || !alt || !plt) { alert("กรุณากรอกข้อมูลให้ครบถ้วน"); return; }
+    const fib4 = (age * ast) / (plt * Math.sqrt(alt));
+    const apri = ((ast / uln) * 100) / plt;
+    document.getElementById("displayAst").innerText = ast;
+    document.getElementById("displayAlt").innerText = alt;
+    document.getElementById("resultCard").style.display = "block";
+    const resFib4 = document.getElementById("resFib4");
+    resFib4.innerText = fib4.toFixed(2);
+    resFib4.className = fib4 > 1.45 ? "score-val text-danger" : "score-val text-success";
+    const resApri = document.getElementById("resApri");
+    resApri.innerText = apri.toFixed(2);
+    resApri.className = apri > 0.5 ? "score-val text-danger" : "score-val text-success";
+    document.getElementById("impText").innerHTML = "<strong>Imp :</strong> Chronic HCV infection";
+    document.getElementById("mxList").innerHTML = "<li>Sof/Vel 12 wks</li><li>FU HCVcoreAg next 6 Mo.\n\n ประเมิน  SVR : ตรวจพบ HCVcoreAg + พิจารณา Refer for SOF/VEL + Ribavarin</li>";
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+
+
+function resetForm(type) {
+    if(type === "hbv") {
+        document.getElementById("age").value = "";
+        document.getElementById("ast").value = "";
+        document.getElementById("alt").value = "";
+        document.getElementById("plt").value = "";
+    } else {
+        document.getElementById("hcv_age").value = "";
+        document.getElementById("hcv_ast").value = "";
+        document.getElementById("hcv_alt").value = "";
+        document.getElementById("hcv_plt").value = "";
+    }
+    document.getElementById("displayAst").innerText = "";
+    document.getElementById("displayAlt").innerText = "";
+    document.getElementById("resultCard").style.display = "none";
+    const focusId = (type === "hbv") ? "age" : "hcv_age";
+    document.getElementById(focusId).focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+function copySummaryDynamic() {
+    const currentTab = document.getElementById("activeTabTracker").innerText;
+    const fib4 = document.getElementById("resFib4").innerText;
+    const apri = document.getElementById("resApri").innerText;
+    let mxText = "";
+    document.querySelectorAll("#mxList li").forEach(item => { mxText += `- ${item.innerText}\n`; });
+    let textToCopy = "";
+    if (currentTab === "hbv") {
+        textToCopy = `Screening Hepatitis Profile อาการทั่วไปปกติ ไม่มีตาเหลือง \nPE : anicteric sclera, no pale conjunctiva.\nAbd : no distension, soft, not tender.\nHBsAg : positive, AntiHCV : negative, AntiHIV : Negative \n\nFIB-4 : ${fib4}  APRI : ${apri}\nImp : Chronic HBV infection\nMx:\n${mxText}`;
+    } else {
+        textToCopy = `Screening Hepatitis Profile อาการทั่วไปปกติ ไม่มีตาเหลือง \nPE : anicteric sclera, no pale conjunctiva.\nAbd : no distension, soft, not tender.\nAntiHCV : positive, HBsAg : negative, AntiHIV : Negative \n\nFIB-4 : ${fib4}  APRI : ${apri}\nImp : Chronic HCV infection\nMx:\n${mxText}`;
+    }
+    executeCopy(textToCopy, "btnCopy", "#bdc3c7");
+}
+
+
+function copyLabOnly() {
+    const ast = document.getElementById("displayAst").innerText;
+    const alt = document.getElementById("displayAlt").innerText;
+    const fib4 = document.getElementById("resFib4").innerText;
+    const apri = document.getElementById("resApri").innerText;
+    const textToCopy = `AST : ${ast}, ALT : ${alt}, FIB-4 : ${fib4}, APRI : ${apri}`;
+    executeCopy(textToCopy, "btnCopyLab", "#34495e");
+}
+
+
+function executeCopy(text, buttonId, originalColor) {
+    const btn = document.getElementById(buttonId);
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            showCopiedState(btn, originalColor);
+        }).catch(() => {
+            fallbackCopy(text, btn, originalColor);
+        });
+    } else {
+        fallbackCopy(text, btn, originalColor);
+    }
+}
+
+
+function fallbackCopy(text, btn, originalColor) {
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+        document.execCommand("copy");
+        showCopiedState(btn, originalColor);
+    } catch (err) {
+        alert("ไม่สามารถคัดลอกได้ กรุณาลองใหม่อีกครั้ง");
+    }
+    document.body.removeChild(textArea);
+}
+
+
+function showCopiedState(btn, originalColor) {
+    const originalText = btn.innerText;
+    btn.innerText = "Copied!";
+    btn.style.background = "#27ae60";
+    setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.background = originalColor;
+    }, 1500);
+}
+</script>
+</body>
+</html>'></iframe>
+</div>
+
+
+<script>
+  function openApp(index, btn) {
+    document.querySelectorAll('.top-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.frames-wrapper iframe').forEach(f => f.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('app-frame-' + index).classList.add('active');
+  }
+</script>
+
+
+</body>
+</html>
+
+
+
